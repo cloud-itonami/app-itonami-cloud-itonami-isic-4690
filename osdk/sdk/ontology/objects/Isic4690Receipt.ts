@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Counterparty } from './Counterparty.js';
-import type { RegulatoryVerification } from './RegulatoryVerification.js';
-import type { Shipment } from './Shipment.js';
-import type { CommodityCategory } from './CommodityCategory.js';
+import type { Isic4690SchemeEntry } from './Isic4690SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TradeOrder {
+export namespace Isic4690Receipt {
   export type PropertyKeys =
-    | 'commodityCategory'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'incotermCode'
-    | 'orderCurrency'
-    | 'orderNumber'
-    | 'quantity'
-    | 'unitPrice'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly category: CommodityCategory.ObjectSet;
-    readonly counterparty: Counterparty.ObjectSet;
-    readonly shipment: Shipment.ObjectSet;
-    readonly verification: RegulatoryVerification.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4690SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CommodityCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commodityCategory: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace TradeOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,33 +70,39 @@ export namespace TradeOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IncotermCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly incotermCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderCurrency'
+     *   display name: 'ReceiptId'
      */
-    readonly orderCurrency: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OrderNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'RootCid'
      */
-    readonly quantity: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitPrice'
+     *   display name: 'SchemeEntryId'
      */
-    readonly unitPrice: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -120,38 +115,44 @@ export namespace TradeOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TradeOrder, TradeOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4690Receipt, Isic4690Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradeOrder.Props = keyof TradeOrder.Props,
-  > = $Osdk.Instance<TradeOrder, OPTIONS, K>;
+    K extends keyof Isic4690Receipt.Props = keyof Isic4690Receipt.Props,
+  > = $Osdk.Instance<Isic4690Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TradeOrder.Props = keyof TradeOrder.Props,
+    K extends keyof Isic4690Receipt.Props = keyof Isic4690Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TradeOrder extends $ObjectTypeDefinition {
+export interface Isic4690Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TradeOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4690Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TradeOrder.ObjectSet;
-    props: TradeOrder.Props;
-    linksType: TradeOrder.Links;
-    strictProps: TradeOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TradeOrder';
-    description: 'A purchase or sales order received by the general trading house across any commodity category.';
-    displayName: 'Trade Order';
+    objectSet: Isic4690Receipt.ObjectSet;
+    props: Isic4690Receipt.Props;
+    linksType: Isic4690Receipt.Links;
+    strictProps: Isic4690Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4690Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4690.';
+    displayName: 'ISIC-4690 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,27 +160,24 @@ export interface TradeOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      category: $ObjectMetadata.Link<CommodityCategory, true>;
-      counterparty: $ObjectMetadata.Link<Counterparty, true>;
-      shipment: $ObjectMetadata.Link<Shipment, true>;
-      verification: $ObjectMetadata.Link<RegulatoryVerification, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4690SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CommodityCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      commodityCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,12 +193,6 @@ export interface TradeOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -213,33 +205,39 @@ export interface TradeOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IncotermCode'
+       *   display name: 'OntologyVerificationState'
        */
-      incotermCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderCurrency'
+       *   display name: 'ReceiptId'
        */
-      orderCurrency: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'RootCid'
        */
-      quantity: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitPrice'
+       *   display name: 'SchemeEntryId'
        */
-      unitPrice: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -252,22 +250,28 @@ export interface TradeOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TradeOrder';
+    rid: 'ri.Isic4690Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TradeOrder = {
+export const Isic4690Receipt = {
   type: 'object',
-  apiName: 'TradeOrder',
+  apiName: 'Isic4690Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TradeOrder',
+    rid: 'ri.Isic4690Receipt',
   },
-} satisfies TradeOrder & { internalDoNotUseMetadata: { rid: string } } as TradeOrder;
+} satisfies Isic4690Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4690Receipt;

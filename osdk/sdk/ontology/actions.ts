@@ -1,5 +1,3 @@
-export { approveTradeOrder } from './actions/approveTradeOrder.js';
-export { dispatchShipment } from './actions/dispatchShipment.js';
-export { registerCounterparty } from './actions/registerCounterparty.js';
-export { screenCounterpartySanctions } from './actions/screenCounterpartySanctions.js';
-export { settleInvoice } from './actions/settleInvoice.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
